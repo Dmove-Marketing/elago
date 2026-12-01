@@ -14,6 +14,8 @@ interface Props {
   tipoEventoOptionsCustom?: { value: string; label: string }[];
   /** Rótulo da pergunta de tipo de evento (customizável por página). */
   tipoEventoLabel?: string;
+  /** Lista customizada de faixas de orçamento. Se não passado, usa `orcamentoOptions` padrão. */
+  orcamentoOptionsCustom?: { value: string; label: string }[];
 }
 
 const {
@@ -25,8 +27,10 @@ const {
   showEmpresaField = false,
   tipoEventoOptionsCustom,
   tipoEventoLabel = 'Que tipo de evento você quer celebrar? 🥂',
+  orcamentoOptionsCustom,
 } = Astro.props;
 
+const opcoesOrcamento = orcamentoOptionsCustom && orcamentoOptionsCustom.length > 0 ? orcamentoOptionsCustom : orcamentoOptions;
 const opcoesTipoEvento = tipoEventoOptionsCustom && tipoEventoOptionsCustom.length > 0
   ? tipoEventoOptionsCustom
   : tipoEventoOptions;
@@ -43,7 +47,7 @@ const fields = [
   { key: 'tipo_evento', type: 'select', label: tipoEventoLabel, options: opcoesTipoEvento },
   { key: 'data_evento', type: 'date', label: 'Qual é a data prevista do evento? 📅', placeholder: 'dd/mm/aaaa' },
   { key: 'convidados', type: 'number', label: 'E quantos convidados, aproximadamente?', placeholder: 'Ex: 150', chips: ['50', '100', '150', '200', '300'] },
-  { key: 'orcamento', type: 'select', label: 'Qual é o orçamento previsto para o evento? 💰', options: orcamentoOptions },
+  { key: 'orcamento', type: 'select', label: 'Qual é o orçamento previsto para o evento? 💰', options: opcoesOrcamento },
   { key: 'etapa_planejamento', type: 'select', label: 'Em que etapa do planejamento você está?', options: etapaPlanejamentoOptions },
 ];
 

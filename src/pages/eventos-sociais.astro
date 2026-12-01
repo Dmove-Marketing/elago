@@ -4,7 +4,7 @@ import WhatsAppWidget from '../components/ui/WhatsAppWidget.astro';
 import config from '../../config.json';
 import '../styles/eventos-corporativos.css';
 import '../styles/eventos-sociais.css';
-import { tipoEventoOptions } from '../scripts/lead-payload';
+import { tipoEventoOptions, orcamentoOptions } from '../scripts/lead-payload';
 const webhookUrl = (config.forms as any)['lead-form-eventos'].webhooks[0];
 
 /**
@@ -19,7 +19,7 @@ const foto = (cdnFile: string, localFile: string) => ({
   fallback: `${LOCAL}/${localFile}`,
 });
 
-const hero = foto('DJI_0584_EDITADA.webp', 'hero.webp');
+const hero = foto('IMG_0558.PNG.webp', 'hero.webp');
 
 type ItemGaleria = { cdn: string; local: string; alt: string; cls?: string; w: number; h: number };
 // A ordem é a do layout (grid dense de 4 colunas): blocos de 2 linhas fechando 8 células cada.
@@ -48,6 +48,14 @@ const extrasSocial = [
   { value: 'Pre wedding',     label: 'Pré wedding' },
   { value: 'Sessao de fotos', label: 'Sessão de fotos' },
 ];
+// Orçamento: neste segmento não há opção "Até R$ 15 mil" (a lista começa em R$ 15–20 mil).
+const orcamentoSocial = orcamentoOptions.filter((o) => o.value !== 'Até R$ 15 mil');
+const espacoFoto = {
+  salao:   foto('0153.webp', 'elago-espaco-salao-principal.jpg'),
+  externa: foto('CASAMENTO_IMG_3.webp', 'elago-espaco-area-externa-lago.jpg'),
+  varanda: foto('IMG_3321.PNG.webp', 'elago-espaco-varanda-gourmet.jpg'),
+  casa:    foto('0006.jpg.webp', 'elago-espaco-casa-exclusiva.jpg'),
+};
 const tiposEventoSocial = [
   ...tipoEventoOptions.filter((t) => t.value !== 'Outros'),
   ...extrasSocial,
@@ -76,6 +84,7 @@ const tiposEventoSocial = [
   project={config.project_slug}
   tipoEventoOptionsCustom={tiposEventoSocial}
   tipoEventoLabel="Que tipo de celebração você quer realizar? 🥂"
+  orcamentoOptionsCustom={orcamentoSocial}
 />
 
 <!-- ===================== HEADER ===================== -->
@@ -96,7 +105,7 @@ const tiposEventoSocial = [
   </div>
   <div class="wrap conteudo-hero">
     <h1>Celebre momentos especiais <br class="quebra-desktop">em meio à <span class="destaque">natureza</span></h1>
-    <p class="sobretitulo">Casamentos <span aria-hidden="true"></span> Aniversários <span aria-hidden="true"></span> Cedral</p>
+    <p class="sobretitulo">Casamento <span aria-hidden="true"></span> Aniversários <span aria-hidden="true"></span> Bodas</p>
     <a class="btn btn-claro" href="#contato">Solicite orçamento</a>
   </div>
 </section>
@@ -106,8 +115,8 @@ const tiposEventoSocial = [
   <div class="wrap">
     <ul>
       <li style="--i:0"><span>De <strong><span class="contador" data-alvo="50">50</span> a <span class="contador" data-alvo="700">700</span></strong> convidados</span></li>
-      <li style="--i:1"><span>Estrutura versátil</span></li>
-      <li style="--i:2"><span>Integração com a natureza</span></li>
+      <li style="--i:1"><span>Estrutura sofisticada</span></li>
+      <li style="--i:2"><span>Ambientes integrados</span></li>
     </ul>
   </div>
 </section>
@@ -117,7 +126,7 @@ const tiposEventoSocial = [
   <div class="wrap grid-conceito">
     <div class="texto-conceito reveal">
       <span class="rotulo">Conceito</span>
-      <h2 class="titulo-secao">Um espaço para comemorar do seu jeito</h2>
+      <h2 class="titulo-secao">O espaço ideal para comemorar momentos inesquecíveis</h2>
       <p>No Elago, cada ambiente se adapta à proposta da sua celebração. O complexo reúne salão principal, área externa, varanda gourmet, piscina e lago, oferecendo diferentes possibilidades para casamentos, aniversários e comemorações especiais, em espaços que combinam conforto, natureza e versatilidade.</p>
     </div>
     <div class="moldura-video reveal" data-atraso="1">
@@ -140,33 +149,33 @@ const tiposEventoSocial = [
   <div class="wrap">
     <div class="cabecalho-secao reveal">
       <span class="rotulo">Espaços</span>
-      <h2 class="titulo-secao">Diferentes cenários para celebrar grandes momentos</h2>
+      <h2 class="titulo-secao">Diferentes cenários que se adaptam a formatação do seu evento</h2>
     </div>
 
     <div class="grid-espacos">
       <article class="espaco reveal">
-        <div class="arco"><img src="/imagens/elago-espaco-salao-principal.jpg" alt="Salão principal do Elago, amplo, com colunas e janelas em arco" width="1600" height="1067" loading="lazy" style="object-position:50% 50%"></div>
+        <div class="arco"><img src={espacoFoto.salao.src} data-fallback={espacoFoto.salao.fallback} onerror={onError} alt="Salão principal do Elago, amplo, com colunas e janelas em arco" width="1600" height="1067" loading="lazy" style="object-position:50% 50%"></div>
         <div class="numero">01</div>
         <h3>Salão principal</h3>
-        <p>Com capacidade para até 700 pessoas confortavelmente ou 1.100 em formato auditório, o salão oferece diferentes possibilidades de configuração para casamentos, aniversários e grandes celebrações, com espaço para acomodar convidados e compor momentos especiais da comemoração.</p>
+        <p>O salão reúne amplitude, conforto e versatilidade para receber eventos de diferentes portes e estilos. A estrutura conta com palco fixo, ambiente climatizado e camarim para entrada de atrações, oferecendo uma experiência completa.</p>
       </article>
       <article class="espaco reveal" data-atraso="1">
-        <div class="arco"><img src="/imagens/elago-espaco-area-externa-lago.jpg" alt="Área externa do Elago vista do lago, com o salão em arcos entre as árvores" width="1672" height="941" loading="lazy" style="object-position:62% 50%"></div>
+        <div class="arco"><img src={espacoFoto.externa.src} data-fallback={espacoFoto.externa.fallback} onerror={onError} alt="Área externa do Elago vista do lago, com o salão em arcos entre as árvores" width="1672" height="941" loading="lazy" style="object-position:62% 50%"></div>
         <div class="numero">02</div>
         <h3>Área externa</h3>
-        <p>Integrada à natureza e com capacidade para até 400 pessoas, a área externa é ideal para cerimônias ao ar livre, recepções e celebrações em meio ao verde.</p>
+        <p>Em meio à natureza e com vista para o lago, essa área disponibiliza diferentes possibilidades: receptivos, cerimoniais, batizados e outros momentos especiais ao ar livre. Um ambiente que valoriza a paisagem e proporciona um cenário único para cada ocasião.</p>
       </article>
       <article class="espaco reveal" data-atraso="2">
-        <div class="arco"><img src="/imagens/elago-espaco-varanda-gourmet.jpg" alt="Varanda gourmet do Elago com piscina iluminada e espreguiçadeiras" width="1600" height="1067" loading="lazy" style="object-position:58% 50%"></div>
+        <div class="arco"><img src={espacoFoto.varanda.src} data-fallback={espacoFoto.varanda.fallback} onerror={onError} alt="Varanda gourmet do Elago com piscina iluminada e espreguiçadeiras" width="1600" height="1067" loading="lazy" style="object-position:58% 50%"></div>
         <div class="numero">03</div>
         <h3>Varanda gourmet</h3>
-        <p>Com capacidade para até 250 pessoas, a varanda oferece um ambiente acolhedor para aniversários, recepções e celebrações, podendo ser contratada separadamente ou integrada aos demais espaços do Elago.</p>
+        <p>Com capacidade para até 250 convidados, combina charme, funcionalidade e integração com a natureza. Um espaço versátil, que permite várias disposições e se adapta a eventos mais intimistas, com toda a estrutura necessária.</p>
       </article>
       <article class="espaco reveal" data-atraso="3">
-        <div class="arco"><img src="/imagens/elago-espaco-casa-exclusiva.jpg" alt="Sala de estar da casa exclusiva do Elago, com mezanino e janelas para o jardim" width="1600" height="1067" loading="lazy" style="object-position:38% 50%"></div>
+        <div class="arco"><img src={espacoFoto.casa.src} data-fallback={espacoFoto.casa.fallback} onerror={onError} alt="Sala de estar da casa exclusiva do Elago, com mezanino e janelas para o jardim" width="1600" height="1067" loading="lazy" style="object-position:38% 50%"></div>
         <div class="numero">04</div>
         <h3>Casa exclusiva</h3>
-        <p>Com acomodação para até 12 pessoas, a casa oferece conforto e privacidade para anfitriões e convidados, sendo um espaço de apoio durante a celebração.</p>
+        <p>Um espaço que proporciona ainda mais comodidade antes do evento. A casa permite o uso de suas áreas comuns e a possibilidade de se arrumar no próprio local, garantindo mais praticidade e tranquilidade para realizar o dia da noiva/debutante.</p>
       </article>
     </div>
     <p class="dica-arraste" aria-hidden="true">Arraste para ver os ambientes</p>
@@ -182,22 +191,18 @@ const tiposEventoSocial = [
     </div>
     <ul class="grid-eventos">
       <li class="evento reveal">
-        <span class="icone-evento"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+        <span class="icone-evento"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="15" r="5.5"/><circle cx="15" cy="15" r="5.5"/><path d="M15 9.5 13.4 7l1-2.6h1.2l1 2.6z"/></svg></span>
         <span>Casamentos</span>
       </li>
       <li class="evento reveal" data-atraso="1">
-        <span class="icone-evento"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="15" r="5"/><circle cx="15" cy="15" r="5"/><path d="m10 4 2-2 2 2-2 3z"/></svg></span>
-        <span>Mini weddings</span>
-      </li>
-      <li class="evento reveal" data-atraso="2">
         <span class="icone-evento"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8"/><path d="M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1"/><path d="M2 21h20"/><path d="M7 8v3"/><path d="M12 8v3"/><path d="M17 8v3"/><path d="M7 4h.01"/><path d="M12 4h.01"/><path d="M17 4h.01"/></svg></span>
         <span>Aniversários</span>
       </li>
-      <li class="evento reveal" data-atraso="3">
-        <span class="icone-evento"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg></span>
+      <li class="evento reveal" data-atraso="2">
+        <span class="icone-evento"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z"/><path d="M5 21h14"/></svg></span>
         <span>Festas de 15 anos</span>
       </li>
-      <li class="evento reveal">
+      <li class="evento reveal" data-atraso="3">
         <span class="icone-evento"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg></span>
         <span>Bodas</span>
       </li>
@@ -291,7 +296,7 @@ const tiposEventoSocial = [
   <div class="wrap grid-local">
     <div class="texto-local reveal">
       <span class="rotulo">Localização</span>
-      <h2 class="titulo-secao">Um refúgio para celebrar perto da cidade</h2>
+      <h2 class="titulo-secao">Um cenário que encanta e está a poucos minutos</h2>
       <address class="endereco-local">Estrada Municipal, a Engenheiro Schimidt, s/n - Km 4, Cedral - SP, 15895-000</address>
     </div>
     <div class="moldura-mapa reveal" data-atraso="1">
@@ -318,7 +323,7 @@ const tiposEventoSocial = [
   <div class="wrap grid-contato">
     <div class="texto-contato reveal">
       <span class="rotulo">Contato</span>
-      <h2 class="titulo-secao">Vamos planejar sua próxima celebração?</h2>
+      <h2 class="titulo-secao">Conte-nos sobre o evento que você deseja realizar.</h2>
       <p>Preencha o formulário e receba um atendimento personalizado para conhecer nosso espaço, esclarecer dúvidas e solicitar um orçamento.</p>
     </div>
 
@@ -364,7 +369,6 @@ const tiposEventoSocial = [
         <label for="orcamento">Orçamento previsto</label>
         <select id="orcamento" name="orcamento" required>
           <option value="" disabled selected>Selecione o orçamento previsto</option>
-          <option value="Até R$ 15 mil">Até R$ 15 mil</option>
           <option value="R$ 15–20 mil">R$ 15–20 mil</option>
           <option value="R$ 20–25 mil">R$ 20–25 mil</option>
           <option value="R$ 25–30 mil">R$ 25–30 mil</option>
