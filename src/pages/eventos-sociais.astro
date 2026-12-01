@@ -22,23 +22,25 @@ const foto = (cdnFile: string, localFile: string) => ({
 const hero = foto('IMG_0558.PNG.webp', 'hero.webp');
 
 type ItemGaleria = { cdn: string; local: string; alt: string; cls?: string; w: number; h: number };
-// A ordem é a do layout (grid dense de 4 colunas): blocos de 2 linhas fechando 8 células cada.
+// A ordem é a do layout (grid dense de 4 colunas): 3 blocos de 2 linhas fechando 8 células cada
+// (só casamentos, em evidência) + última fileira com 4 imagens de células iguais (eventos).
 const galeria: ItemGaleria[] = [
-  { cdn: 'IMG_1396.webp',     local: 'IMG_1396.webp', cls: 'g-grande', w: 2048, h: 1365, alt: 'Palestra com convidados à mesa na varanda gourmet do Elago' },
-  { cdn: 'IMG_0850.JPG.webp', local: 'IMG_0850.webp', cls: 'g-alta',   w: 1365, h: 2048, alt: 'Corredor de cerimônia decorado com flores brancas entre as árvores do Elago' },
-  { cdn: 'IMG_0860.JPG.webp', local: 'IMG_0860.webp',                   w: 2048, h: 1365, alt: 'Salão do Elago decorado para casamento, com flores suspensas e iluminação cênica' },
-  { cdn: 'IMG_0872.JPG.webp', local: 'IMG_0872.webp',                   w: 2048, h: 1365, alt: 'Cerimônia de casamento à beira do lago, com decoração branca e cadeiras de acrílico' },
-  { cdn: 'IMG_3320.webp',     local: 'IMG_3320.webp', cls: 'g-alta',   w: 1365, h: 2048, alt: 'Área externa do Elago ao entardecer, com bar e convidados' },
-  { cdn: 'IMG_0910.JPG.webp', local: 'IMG_0910.webp', cls: 'g-grande', w: 2048, h: 1365, alt: 'Mesa de bolo e arranjos florais em salão decorado para casamento' },
-  { cdn: 'IMG_2346.webp',     local: 'IMG_2346.webp',                   w: 2048, h: 1365, alt: 'Mesas redondas montadas na área externa do Elago, entre as árvores' },
-  { cdn: 'IMG_2393.webp',     local: 'IMG_2393.webp',                   w: 2048, h: 1365, alt: 'Caminho de madeira com cadeiras e arranjos de flores brancas sob as árvores' },
-  { cdn: 'IMG_3339(1).webp',  local: 'IMG_3339.webp', cls: 'g-alta',   w: 1365, h: 2048, alt: 'Convidados em mesas ao ar livre durante o pôr do sol no Elago' },
-  { cdn: 'IMG_3219.webp',     local: 'IMG_3219.webp', cls: 'g-grande', w: 2048, h: 1365, alt: 'Cerimônia de casamento noturna sob árvores iluminadas' },
-  { cdn: 'IMG_2487.webp',     local: 'IMG_2487.webp',                   w: 2048, h: 1365, alt: 'Buffet e lanternas na área externa do Elago em evento social' },
-  { cdn: 'IMG_2599.webp',     local: 'IMG_2599.webp',                   w: 2048, h: 1365, alt: 'Mesas montadas à beira do lago do Elago com lanternas penduradas' },
-  { cdn: 'IMG_3312.webp',     local: 'IMG_3312.webp', cls: 'g-larga',  w: 2048, h: 1365, alt: 'Comemoração à noite na área externa do Elago, com mesas e convidados' },
-  { cdn: 'IMG_5981.webp',     local: 'IMG_5981.webp',                   w: 2048, h: 1366, alt: 'Noivos no corredor branco de uma cerimônia ao ar livre no Elago' },
-  { cdn: 'IMG_6006.webp',     local: 'IMG_6006.webp',                   w: 2048, h: 1365, alt: 'Salão do Elago com pista preta e decoração suspensa em formato de flores' },
+  { cdn: 'social-casamento-24.webp', local: 'social-casamento-24.webp', cls: 'g-grande', w: 2048, h: 1360, alt: 'Cerimônia de casamento ao ar livre à beira do lago, com noivos e convidados sob as árvores do Elago' },
+  { cdn: 'social-casamento-25.webp', local: 'social-casamento-25.webp', cls: 'g-alta', w: 1024, h: 1536, alt: 'Noivos no altar de uma cerimônia ao ar livre, com cadeiras brancas e flores ao redor' },
+  { cdn: 'social-casamento-22.webp', local: 'social-casamento-22.webp', w: 1536, h: 1024, alt: 'Cerimônia de casamento no jardim do Elago, com madrinhas de vestidos coloridos e corredor branco' },
+  { cdn: 'social-casamento-14.webp', local: 'social-casamento-14.webp', w: 1507, h: 1044, alt: 'Arco de flores brancas sobre o deck à beira do lago, preparado para uma cerimônia de casamento' },
+  { cdn: 'social-casamento-06.webp', local: 'social-casamento-06.webp', cls: 'g-alta', w: 1024, h: 1536, alt: 'Corredor de cerimônia ladeado por flores brancas em frente à casa do Elago' },
+  { cdn: 'social-casamento-01.webp', local: 'social-casamento-01.webp', cls: 'g-grande', w: 1536, h: 1024, alt: 'Salão do Elago decorado para casamento, com flores suspensas, palco e mesa de bolo' },
+  { cdn: 'social-casamento-02.webp', local: 'social-casamento-02.webp', w: 1536, h: 1024, alt: 'Cerimônia de casamento no jardim, com cadeiras de acrílico e decoração em formato de pétalas' },
+  { cdn: 'social-casamento-19.webp', local: 'social-casamento-19.webp', w: 1536, h: 1024, alt: 'Mesa de jantar de casamento com arranjos de flores brancas e louça dourada no salão' },
+  { cdn: 'social-casamento-05.webp', local: 'social-casamento-05.webp', cls: 'g-alta', w: 1024, h: 1536, alt: 'Salão do Elago com lustre de cristal, árvore decorativa e sofás brancos para casamento' },
+  { cdn: 'social-casamento-21.webp', local: 'social-casamento-21.webp', cls: 'g-grande', w: 1536, h: 1024, alt: 'Cerimônia de casamento com corredor branco e arranjos de flores entre as árvores do Elago' },
+  { cdn: 'social-casamento-08.webp', local: 'social-casamento-08.webp', w: 1536, h: 1024, alt: 'Corredor de cerimônia em deck de madeira, com cadeiras e arranjos de flores brancas sob as árvores' },
+  { cdn: 'social-casamento-09.webp', local: 'social-casamento-09.webp', w: 1536, h: 1024, alt: 'Mesa de recepção com flores e lanternas penduradas na área externa do Elago' },
+  { cdn: 'social-evento-01.webp', local: 'social-evento-01.webp', w: 1280, h: 853, alt: 'Salão do Elago com iluminação colorida e mesas montadas para uma festa' },
+  { cdn: 'social-evento-02.webp', local: 'social-evento-02.webp', w: 1066, h: 1600, alt: 'Casal de chapéu caminhando de mãos dadas no interior do Elago' },
+  { cdn: 'social-evento-03.webp', local: 'social-evento-03.webp', w: 1600, h: 1066, alt: 'Palco iluminado e mesas montadas no salão do Elago durante um show' },
+  { cdn: 'social-evento-04.webp', local: 'social-evento-04.webp', w: 1600, h: 548, alt: 'Vista ampla do salão do Elago com mesas montadas e palco ao fundo' },
 ];
 
 // Tipos de evento: lista padrão do preset social (lead-payload.ts) + 3 opções específicas desta página,
